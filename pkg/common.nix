@@ -63,6 +63,7 @@ in
         tree-sitter-grammars.tree-sitter-dart
         typescript-language-server
         postgres-language-server
+        rain-bittorrent
         # gnome-mahjongg
         # dotnet-sdk_9
         pgformatter
