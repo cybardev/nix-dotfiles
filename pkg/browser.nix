@@ -488,6 +488,8 @@ in
           "browser.urlbar.shortcuts.bookmarks" = false;
           "browser.urlbar.shortcuts.history" = false;
           "browser.urlbar.shortcuts.tabs" = false;
+          "browser.settings-redesign.enabled" = false;
+          "browser.nova.enabled" = false;
 
           # top bar
           "browser.uiCustomization.state" = builtins.toJSON {
