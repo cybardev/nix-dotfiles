@@ -1,4 +1,10 @@
 {
+  "nixos-hw": {
+    "type": "tarball",
+    "url": "https://codeload.github.com/NixOS/nixos-hardware/tar.gz/refs/heads/master",
+    "narHash": "sha256-9QjYnidlKg7EtcPkr07D3epP7I1WuVBfA5nk47+I5dc=",
+    "lastModified": 0
+  },
   "nixpkgs": {
     "type": "tarball",
     "url": "https://releases.nixos.org/nixos/unstable/nixos-26.11pre1125864.2786a2a72088/nixexprs.tar.zst",

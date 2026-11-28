@@ -28,3 +28,7 @@
 [inputs.nixpkgs]
 url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst"
 type = "fetch"
+
+[inputs.nixos-hw]
+url = "https://github.com/NixOS/nixos-hardware/archive/master.tar.gz"
+type = "fetch"
