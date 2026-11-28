@@ -11,8 +11,9 @@
 {
   imports = [
     # Include the results of the hardware scan.
-    inputs.nixos-hw.nixosModules.apple-t2
     ./hardware-configuration-t2.nix
+    inputs.nixos-hw.nixosModules.apple-t2
+    inputs.nixos-hw.nixosModules.common-cpu-intel
     ../mod/userconfig.nix
   ];
 
@@ -37,9 +38,13 @@
       "nix-command"
       "flakes"
     ];
-    extra-substituters = [ "https://cache.manic.systems" ];
+    extra-substituters = [
+      "https://cache.manic.systems"
+      "https://cache.soopy.moe"
+    ];
     extra-trusted-public-keys = [
       "cache.manic.systems-1:s6OZanN8Us8vRi0jVivP3qlMn0cYHBjBALKrNe5nH8s="
+      "cache.soopy.moe-1:0RZVsQeR+GOh0VQI9rvnHz55nVXkFardDqfm4+afjPo="
     ];
   };
 
@@ -136,7 +141,7 @@
   # Copy the NixOS configuration file and link it from the resulting system
   # (/run/current-system/configuration.nix). This is useful in case you
   # accidentally delete configuration.nix.
-  system.copySystemConfiguration = true;
+  # system.copySystemConfiguration = true;
 
   # This option defines the first version of NixOS you have installed on this particular machine,
   # and is used to maintain compatibility with application data (e.g. databases) created on older NixOS versions.
