@@ -2,6 +2,7 @@
 # your system. Help is available in the configuration.nix(5) man page, on
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
 {
+  inputs,
   config,
   lib,
   pkgs,
@@ -10,9 +11,12 @@
 {
   imports = [
     # Include the results of the hardware scan.
-    "${fetchGit { url = "https://github.com/NixOS/nixos-hardware.git"; }}/apple/t2"
+    inputs.nixos-hw.nixosModules.apple-t2
     ./hardware-configuration-t2.nix
+    ../mod/userconfig.nix
   ];
+
+  nixpkgs.config.allowUnfreePredicate = import ./unfree.nix { inherit lib; };
 
   # Use the systemd-boot EFI boot loader.
   boot.loader = {
@@ -23,19 +27,16 @@
     };
   };
 
-  hardware.firmware = [
-    (pkgs.stdenvNoCC.mkDerivation (final: {
-      name = "brcm-firmware";
-      src = ./firmware/brcm;
-      installPhase = ''
-        mkdir -p $out/lib/firmware/brcm
-        cp ${final.src}/* "$out/lib/firmware/brcm"
-      '';
-    }))
-  ];
+  hardware.apple-t2 = {
+    firmware.enable = true;
+    kernelChannel = "latest";
+  };
 
   nix.settings = {
-    experimental-features = [ "nix-command" "flakes" ];
+    experimental-features = [
+      "nix-command"
+      "flakes"
+    ];
     extra-substituters = [ "https://cache.manic.systems" ];
     extra-trusted-public-keys = [
       "cache.manic.systems-1:s6OZanN8Us8vRi0jVivP3qlMn0cYHBjBALKrNe5nH8s="

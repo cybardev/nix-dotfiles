@@ -5,6 +5,7 @@ builtins.elem (lib.getName pkg) [
   "vscode-extension-ms-dotnettools-csdevkit"
   "vscode-extension-ms-dotnettools-csharp"
   "signal-desktop-bin"
+  "brcm-firmware"
   "lunarclient"
   "freej2me"
   "aseprite"
