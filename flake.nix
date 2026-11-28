@@ -63,6 +63,9 @@
         hostname = "point";
         system = "x86_64-linux";
       };
+      t2Config = linuxConfig // {
+        hostname = "metal";
+      };
       darwinConfig = linuxConfig // {
         hostname = "blade";
         system = "aarch64-darwin";
@@ -96,12 +99,23 @@
         specialArgs = { inherit inputs; };
       };
 
-      nixosConfigurations.${linuxConfig.hostname} = nixpkgs.lib.nixosSystem {
-        modules = [
-          ./sys/configuration.nix
-          { userConfig = linuxConfig; }
-        ];
-        specialArgs = { inherit inputs; };
+      nixosConfigurations = {
+        "${linuxConfig.hostname}" = nixpkgs.lib.nixosSystem {
+          modules = [
+            ./sys/configuration.nix
+            { userConfig = linuxConfig; }
+          ];
+          specialArgs = { inherit inputs; };
+        };
+        "${t2Config.hostname}" = nixpkgs.lib.nixosSystem {
+          modules = [
+            ./sys/configuration-t2.nix
+            { userConfig = t2Config; }
+          ];
+          specialArgs = {
+            inputs = import ./.tack;
+          };
+        };
       };
     };
 }
