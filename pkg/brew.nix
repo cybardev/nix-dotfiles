@@ -4,6 +4,7 @@ let
     "homebrew/homebrew-core" = homebrew-core;
     "homebrew/homebrew-cask" = homebrew-cask;
     "mac-brow-app/homebrew-tap" = mac-brow-app;
+    "omlahore/homebrew-tap" = remove-mac-ai;
   };
 in
 {
@@ -31,7 +32,10 @@ in
       autoUpdate = true;
       upgrade = true;
     };
-    taps = builtins.attrNames tap-set;
+    taps = map (tap: {
+      name = tap;
+      trusted = true;
+    }) (builtins.attrNames tap-set);
     # masApps = {
     #   # "iMovie" = 408981434;
     #   # "KeyNote" = 361285480;
@@ -47,6 +51,7 @@ in
       "cocoapods"
       # "handbrake"
       # "hermes-agent"
+      "removemacai"
       # "rift"
     ];
     casks = [

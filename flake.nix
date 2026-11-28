@@ -44,6 +44,11 @@
       flake = false;
     };
 
+    remove-mac-ai = {
+      url = "github:omlahore/homebrew-tap";
+      flake = false;
+    };
+
     cypkgs = {
       url = "github:cybardev/nix-channel?ref=main";
       inputs.nixpkgs.follows = "nixpkgs";

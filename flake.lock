@@ -185,6 +185,22 @@
         "type": "github"
       }
     },
+    "remove-mac-ai": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795244154,
+        "narHash": "sha256-zIDfp+3SB9HfzzFr+RQ8ISN1ZtBlkH0ASgZ+0E0hGbk=",
+        "owner": "omlahore",
+        "repo": "homebrew-tap",
+        "rev": "ccc596032d3b544d7bd21632afab53dc6f84d0d7",
+        "type": "github"
+      },
+      "original": {
+        "owner": "omlahore",
+        "repo": "homebrew-tap",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "brew-src": "brew-src",
@@ -196,7 +212,8 @@
         "nix-darwin": "nix-darwin",
         "nix-homebrew": "nix-homebrew",
         "nixos-hardware": "nixos-hardware",
-        "nixpkgs": "nixpkgs"
+        "nixpkgs": "nixpkgs",
+        "remove-mac-ai": "remove-mac-ai"
       }
     }
   },
