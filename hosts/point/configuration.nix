@@ -20,7 +20,7 @@ let
 in
 {
   imports = [
-    inputs.nixos-hardware.nixosModules.lenovo-thinkpad-x390
+    inputs.nixos-hw.nixosModules.lenovo-thinkpad-x390
     ./hardware-configuration.nix
     ../../sys/nixcommand.nix
     ../../sys/containers.nix

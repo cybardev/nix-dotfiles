@@ -6,6 +6,7 @@
     let
       inputs = import ./.tack;
       inherit (inputs) nixpkgs home-manager nix-darwin;
+      lib = nixpkgs.lib;
 
       linuxConfig = {
         username = "sage";
@@ -19,57 +20,44 @@
         hostname = "blade";
         system = "aarch64-darwin";
       };
+
+      mkSys =
+        userConfig: sysFunc:
+        let
+          useHM = builtins.functionArgs sysFunc ? extraSpecialArgs;
+          key = if useHM then "${userConfig.username}@${userConfig.hostname}" else userConfig.hostname;
+          module = if useHM then ./hosts/${userConfig.hostname}/home.nix else ./hosts/${userConfig.hostname};
+          sysArgs = {
+            modules = [
+              module
+              { inherit userConfig; }
+            ];
+            ${if useHM then "extraSpecialArgs" else "specialArgs"} = { inherit inputs; };
+          }
+          // lib.optionalAttrs useHM {
+            pkgs = nixpkgs.legacyPackages.${userConfig.system};
+          };
+        in
+        {
+          ${key} = sysFunc sysArgs;
+        };
+
+      mkSystems = sysFunc: sysConfs: lib.mergeAttrsList (map (sysConf: mkSys sysConf sysFunc) sysConfs);
     in
     {
-      homeConfigurations = {
-        "${darwinConfig.username}@${darwinConfig.hostname}" = home-manager.lib.homeManagerConfiguration {
-          pkgs = nixpkgs.legacyPackages.${darwinConfig.system};
-          modules = [
-            ./hosts/${darwinConfig.hostname}/home.nix
-            { userConfig = darwinConfig; }
-          ];
-          extraSpecialArgs = { inherit inputs; };
-        };
-        "${linuxConfig.username}@${linuxConfig.hostname}" = home-manager.lib.homeManagerConfiguration {
-          pkgs = nixpkgs.legacyPackages.${linuxConfig.system};
-          modules = [
-            ./hosts/${linuxConfig.hostname}/home.nix
-            { userConfig = linuxConfig; }
-          ];
-          extraSpecialArgs = { inherit inputs; };
-          # "${t2Config.username}@${t2Config.hostname}" = home-manager.lib.homeManagerConfiguration {
-          #   pkgs = nixpkgs.legacyPackages.${t2Config.system};
-          #   modules = [
-          #     ./hosts/${t2Config.hostname}/home.nix
-          #     { userConfig = t2Config; }
-          #   ];
-          #   extraSpecialArgs = { inherit inputs; };
-        };
-      };
+      homeConfigurations = mkSystems home-manager.lib.homeManagerConfiguration [
+        darwinConfig
+        linuxConfig
+        # t2Config
+      ];
 
-      darwinConfigurations.${darwinConfig.hostname} = nix-darwin.lib.darwinSystem {
-        modules = [
-          ./hosts/${darwinConfig.hostname}
-          { userConfig = darwinConfig; }
-        ];
-        specialArgs = { inherit inputs; };
-      };
+      darwinConfigurations = mkSystems nix-darwin.lib.darwinSystem [
+        darwinConfig
+      ];
 
-      nixosConfigurations = {
-        "${linuxConfig.hostname}" = nixpkgs.lib.nixosSystem {
-          modules = [
-            ./hosts/${linuxConfig.hostname}
-            { userConfig = linuxConfig; }
-          ];
-          specialArgs = { inherit inputs; };
-        };
-        "${t2Config.hostname}" = nixpkgs.lib.nixosSystem {
-          modules = [
-            ./hosts/${t2Config.hostname}
-            { userConfig = t2Config; }
-          ];
-          specialArgs = { inherit inputs; };
-        };
-      };
+      nixosConfigurations = mkSystems nixpkgs.lib.nixosSystem [
+        linuxConfig
+        t2Config
+      ];
     };
 }
