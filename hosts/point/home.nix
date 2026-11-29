@@ -7,7 +7,7 @@ let
   nixConfigDir = config.userConfig.configDir;
   shellAliases = {
     fondo = "com.github.calo001.fondo";
-    edit-wm = "edit ${nixConfigDir}/packages/config/bspwm.nix";
+    edit-wm = "edit ${nixConfigDir}/pkg/bspwm.nix";
     re-nix = "nh os switch";
   };
 in
@@ -15,10 +15,10 @@ in
   imports = [
     # inputs.nur.modules.homeManager.default
     # inputs.zen-browser.homeModules.beta
-    ../sys/gtk.nix
-    ./common.nix
-    ./bspwm.nix
-    ./picom.nix
+    ../../sys/gtk.nix
+    ../../pkg/common.nix
+    ../../pkg/bspwm.nix
+    ../../pkg/picom.nix
   ];
 
   home = {

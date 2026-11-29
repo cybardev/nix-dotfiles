@@ -7,7 +7,7 @@ let
   '';
   shellAliases = {
     lsblk = "diskutil list";
-    edit-wm = "edit ${nixConfigDir}/packages/config/aerospace.nix";
+    edit-wm = "edit ${nixConfigDir}/pkg/aerospace.nix";
     re-nix = "nh darwin switch";
     icloud = "cd '~/Library/Mobile Documents/com~apple~CloudDocs'";
     disclr = "ncdu /System/Volumes/Data/Users/${userName}";
@@ -20,10 +20,10 @@ let
 in
 {
   imports = [
-    ../sys/darwin-link-apps.nix
-    ./common.nix
-    ./aerospace.nix
-    ./rift.nix
+    ./link-apps.nix
+    ../../pkg/common.nix
+    ../../pkg/aerospace.nix
+    ../../pkg/rift.nix
   ];
 
   userConfig.isDarwin = true;
@@ -34,8 +34,8 @@ in
     };
 
     file = {
-      # ".config/karabiner".source = ../cfg/karabiner;
-      # ".config/rift/config.toml".source = ../cfg/rift.toml;
+      # ".config/karabiner".source = ../../cfg/karabiner;
+      # ".config/rift/config.toml".source = ../../cfg/rift.toml;
     };
 
     packages = with pkgs; [

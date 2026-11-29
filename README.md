@@ -27,10 +27,6 @@
 
   _**System configs**_: Configure various system components, like home-manager, unfree software, system-wide packages, etc.
 
-- [`mod/`](./mod/) (directory)
-
-  _**Modules**_: Configuration modules. See [NixOS Manual: Writing NixOS Modules](https://nixos.org/manual/nixos/stable/index.html#sec-writing-modules).
-
 - [`pkg/`](./pkg/) (directory)
 
   _**Package configs**_: Install and configure various software for the user.
@@ -38,6 +34,14 @@
 - [`cfg/`](./cfg/) (directory)
 
   _**Configs**_: Manage non-Nix configuration files.
+
+- [`hosts/`](./hosts/) (directory)
+
+  _**Devices**_: Manage device-specific configuration.
+
+- [`.tack/pins.toml`](./.tack/pins.toml) (directory)
+
+  _**Pinning**_: Manage pinned flake inputs.
 
 ---
 

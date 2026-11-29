@@ -1,34 +1,49 @@
-# tack pins
-# edit by hand or with tack add / rm / alias
-# nix reads pins.lock.json
-# this file drives tack update
+[tack]
+type = "flake"
 
-# shorturl schemes
-# scheme rest expands rest into {path}
 [shorturls]
 gh = "github:{path}"
+hb = "gh:Homebrew/{path}"
 
-# all_follow maps input names to the top-level pin they follow
-# opt out per-input with exclude_follow
 [all_follow]
-# nixpkgs = "nixpkgs"
-# nixpkgs = ["nixpkgs-stable", "nixpkgs-unstable"]
+nixpkgs = "nixpkgs"
 
-# inputs.<name> fields
-#   url             required, shorturl ok, ?rev=<sha> pins an exact commit
-#   type            flake (default), fetch, or fixed
-#   flake           legacy false means type = "fetch"
-#   follows         { child = "pin" } override map
-#   exclude_follow  all_follow names to skip
-#   dir             subdir holding flake.nix
-#   submodules      fetch git submodules
-#   unpack          fixed-only tarball or file
+[groups.noflake]
+type = "fetch"
+exclude_follow = ["nixpkgs"]
+
 [inputs]
 
+[inputs.cypkgs]
+url = "gh:cybardev/nix-channel"
+
 [inputs.nixpkgs]
-url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst"
-type = "flake"
+url = "gh:NixOS/nixpkgs?ref=nixpkgs-unstable"
 
 [inputs.nixos-hw]
-url = "https://github.com/NixOS/nixos-hardware/archive/master.tar.gz"
-type = "flake"
+url = "gh:NixOS/nixos-hardware"
+
+[inputs.nix-darwin]
+url = "gh:nix-darwin/nix-darwin?ref=master"
+
+[inputs.home-manager]
+url = "gh:nix-community/home-manager?ref=master"
+
+[inputs.nix-homebrew]
+url = "gh:zhaofengli/nix-homebrew?ref=main"
+follows = { brew-src = "brew-src" }
+
+[inputs.noflake.brew-src]
+url = "hb:brew?ref=main"
+
+[inputs.noflake.homebrew-core]
+url = "hb:homebrew-core"
+
+[inputs.noflake.homebrew-cask]
+url = "hb:homebrew-cask"
+
+[inputs.noflake.remove-mac-ai]
+url = "gh:omlahore/homebrew-tap"
+
+[inputs.noflake.mac-brow-app]
+url = "gh:Mac-Brow-App/homebrew-tap"

@@ -34,7 +34,6 @@ in
   imports = [ inputs.cypkgs.modules.rift ];
   services.rift = {
     enable = true;
-    package = pkgs.cy.rift-wm;
     config = {
       settings = {
         default_disable = false;

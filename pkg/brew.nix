@@ -15,10 +15,11 @@ in
     user = config.userConfig.username;
     mutableTaps = false;
     taps = tap-set;
-    package = inputs.brew-src // {
-      name = "brew-${inputs.brew-src.shortRev}";
-      version = inputs.brew-src.shortRev;
-    };
+    package = inputs.brew-src;
+    # package = inputs.brew-src // {
+    #   name = "brew-${inputs.brew-src.shortRev}";
+    #   version = inputs.brew-src.shortRev;
+    # };
   };
 
   homebrew = {

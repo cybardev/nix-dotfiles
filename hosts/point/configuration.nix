@@ -22,9 +22,9 @@ in
   imports = [
     inputs.nixos-hardware.nixosModules.lenovo-thinkpad-x390
     ./hardware-configuration.nix
-    ./nixcommand.nix
-    ./containers.nix
-    ../mod/userconfig.nix
+    ../../sys/nixcommand.nix
+    ../../sys/containers.nix
+    ../../sys/userconfig.nix
   ];
 
   system.autoUpgrade = {
@@ -44,7 +44,7 @@ in
       dates = [ "weekly" ];
     };
   };
-  nixpkgs.config.allowUnfreePredicate = import ./unfree.nix { inherit lib; };
+  nixpkgs.config.allowUnfreePredicate = import ../../sys/unfree.nix { inherit lib; };
 
   # enable zsh for the system
   programs.zsh.enable = true;
@@ -119,7 +119,7 @@ in
       displayManager = {
         lightdm = {
           enable = true;
-          greeters = import ./gtk.nix { inherit pkgs; };
+          greeters = import ../../sys/gtk.nix { inherit pkgs; };
         };
         importedVariables = [
           "GDK_SCALE"

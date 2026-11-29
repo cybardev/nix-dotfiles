@@ -1,68 +1,12 @@
 {
   description = "cybardev/nix-dotfiles";
 
-  inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs?ref=nixpkgs-unstable";
-
-    nixos-hardware = {
-      url = "github:NixOS/nixos-hardware";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    nix-darwin = {
-      url = "github:nix-darwin/nix-darwin?ref=master";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    home-manager = {
-      url = "github:nix-community/home-manager?ref=master";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    brew-src = {
-      url = "github:Homebrew/brew/main";
-      flake = false;
-    };
-
-    nix-homebrew = {
-      url = "github:zhaofengli/nix-homebrew?ref=main";
-      inputs.brew-src.follows = "brew-src";
-    };
-
-    homebrew-core = {
-      url = "github:homebrew/homebrew-core";
-      flake = false;
-    };
-
-    homebrew-cask = {
-      url = "github:homebrew/homebrew-cask";
-      flake = false;
-    };
-
-    mac-brow-app = {
-      url = "github:Mac-Brow-App/homebrew-tap";
-      flake = false;
-    };
-
-    remove-mac-ai = {
-      url = "github:omlahore/homebrew-tap";
-      flake = false;
-    };
-
-    cypkgs = {
-      url = "github:cybardev/nix-channel?ref=main";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-  };
-
   outputs =
-    {
-      nixpkgs,
-      nix-darwin,
-      home-manager,
-      ...
-    }@inputs:
+    args:
     let
+      inputs = import ./.tack;
+      inherit (inputs) nixpkgs home-manager nix-darwin;
+
       linuxConfig = {
         username = "sage";
         hostname = "point";
@@ -81,7 +25,7 @@
         "${darwinConfig.username}@${darwinConfig.hostname}" = home-manager.lib.homeManagerConfiguration {
           pkgs = nixpkgs.legacyPackages.${darwinConfig.system};
           modules = [
-            ./pkg/darwin.nix
+            ./hosts/${darwinConfig.hostname}/home.nix
             { userConfig = darwinConfig; }
           ];
           extraSpecialArgs = { inherit inputs; };
@@ -89,16 +33,23 @@
         "${linuxConfig.username}@${linuxConfig.hostname}" = home-manager.lib.homeManagerConfiguration {
           pkgs = nixpkgs.legacyPackages.${linuxConfig.system};
           modules = [
-            ./pkg/linux.nix
+            ./hosts/${linuxConfig.hostname}/home.nix
             { userConfig = linuxConfig; }
           ];
           extraSpecialArgs = { inherit inputs; };
+          # "${t2Config.username}@${t2Config.hostname}" = home-manager.lib.homeManagerConfiguration {
+          #   pkgs = nixpkgs.legacyPackages.${t2Config.system};
+          #   modules = [
+          #     ./hosts/${t2Config.hostname}/home.nix
+          #     { userConfig = t2Config; }
+          #   ];
+          #   extraSpecialArgs = { inherit inputs; };
         };
       };
 
       darwinConfigurations.${darwinConfig.hostname} = nix-darwin.lib.darwinSystem {
         modules = [
-          ./sys/configuration-darwin.nix
+          ./hosts/${darwinConfig.hostname}
           { userConfig = darwinConfig; }
         ];
         specialArgs = { inherit inputs; };
@@ -107,19 +58,17 @@
       nixosConfigurations = {
         "${linuxConfig.hostname}" = nixpkgs.lib.nixosSystem {
           modules = [
-            ./sys/configuration.nix
+            ./hosts/${linuxConfig.hostname}
             { userConfig = linuxConfig; }
           ];
           specialArgs = { inherit inputs; };
         };
         "${t2Config.hostname}" = nixpkgs.lib.nixosSystem {
           modules = [
-            ./sys/configuration-t2.nix
+            ./hosts/${t2Config.hostname}
             { userConfig = t2Config; }
           ];
-          specialArgs = {
-            inputs = import ./.tack;
-          };
+          specialArgs = { inherit inputs; };
         };
       };
     };

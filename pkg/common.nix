@@ -10,7 +10,7 @@ let
 in
 {
   imports = [
-    ../mod/userconfig.nix
+    ../sys/userconfig.nix
     ../sys/nixcommand.nix
     ../sys/home.nix
     ./browser.nix
@@ -118,6 +118,7 @@ in
         ninja
         gopls
         mupdf
+        tack
         nixd
         nurl
         curl
@@ -283,7 +284,7 @@ in
     };
 
     mpv = {
-      enable = true;
+      # enable = true;
       # package = (
       #   pkgs.mpv.override {
       #     mpv-unwrapped = pkgs.mpv-unwrapped.override {

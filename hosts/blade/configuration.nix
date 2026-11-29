@@ -12,9 +12,9 @@ in
 {
   imports = [
     inputs.nix-homebrew.darwinModules.nix-homebrew
-    ../pkg/brew.nix
-    ./nixcommand.nix
-    ../mod/userconfig.nix
+    ../../pkg/brew.nix
+    ../../sys/nixcommand.nix
+    ../../sys/userconfig.nix
   ];
 
   userConfig.isDarwin = true;
@@ -61,7 +61,7 @@ in
     ];
 
     # Use custom location for configuration.nix.
-    darwinConfig = "${nixConfigDir}/configuration-darwin.nix";
+    darwinConfig = "${nixConfigDir}/hosts/${hostName}/configuration.nix";
   };
 
   # Enable alternative shell support in nix-darwin.

@@ -11,13 +11,13 @@
 {
   imports = [
     # Include the results of the hardware scan.
-    ./hardware-configuration-t2.nix
+    ./hardware-configuration.nix
     inputs.nixos-hw.nixosModules.apple-t2
     inputs.nixos-hw.nixosModules.common-cpu-intel
-    ../mod/userconfig.nix
+    ../../sys/userconfig.nix
   ];
 
-  nixpkgs.config.allowUnfreePredicate = import ./unfree.nix { inherit lib; };
+  nixpkgs.config.allowUnfreePredicate = import ../../sys/unfree.nix { inherit lib; };
 
   # Use the systemd-boot EFI boot loader.
   boot.loader = {

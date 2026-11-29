@@ -9,8 +9,8 @@ let
 in
 {
   nixpkgs = {
-    config.allowUnfreePredicate = import ./unfree.nix { inherit lib; };
-    overlays = import ./overlays.nix { inherit inputs; };
+    config.allowUnfreePredicate = import ../sys/unfree.nix { inherit lib; };
+    overlays = import ../sys/overlays.nix { inherit inputs; };
   };
 
   nix.gc.dates = "weekly";
