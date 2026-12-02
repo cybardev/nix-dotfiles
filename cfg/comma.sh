@@ -1,12 +1,17 @@
-flake="nixpkgs"; shell=0
+flake="nixpkgs"; shell=""
 
-if [ "$1" = "-s" ]; then shell=1; shift
-elif [ "$1" = "-F" ]; then shift; flake="$1"; shift
-fi
+while [ $# -gt 0 ]; do
+  case "$1" in
+    -s) shell=1; shift ;;
+    -F) flake="$2"; shift 2 ;;
+     *) break ;;
+  esac
+done
 
-if [ $shell -gt 0 ]; then
+if [ -n "$shell" ]; then
   for p; do set -- "$@" "$flake#$p"; shift; done
   nix shell $@
-else prog="$1"; shift
-  nix shell "$flake#$prog" --command $prog $@
+else
+  prog="$1"; shift
+  nix shell "$flake#$prog" -c $prog $@
 fi
