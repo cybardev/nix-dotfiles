@@ -24,6 +24,7 @@ in
     ./vscode.nix
     ./zed.nix
     ./cava.nix
+    ./comma.nix
   ]
   ++ (with inputs.cypkgs.modules; [
     tenere
