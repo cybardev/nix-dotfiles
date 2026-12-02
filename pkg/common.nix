@@ -7,6 +7,10 @@
 }:
 let
   inherit (config.userConfig) flakePath;
+
+  comma = pkgs.runCommand "comma" { } ''
+    install -Dm755 ${../cfg/comma.sh} $out/bin/,
+  '';
 in
 {
   imports = [
@@ -24,7 +28,6 @@ in
     ./vscode.nix
     ./zed.nix
     ./cava.nix
-    ./comma.nix
   ]
   ++ (with inputs.cypkgs.modules; [
     tenere
@@ -89,6 +92,7 @@ in
         gogui
         unciv
         # bruno
+        comma
         ruff
         ncdu
         tdf
