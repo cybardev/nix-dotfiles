@@ -70,6 +70,7 @@ in
         rain-bittorrent
         # gnome-mahjongg
         # dotnet-sdk_9
+        libresprite
         pgformatter
         clojure-lsp
         superhtml

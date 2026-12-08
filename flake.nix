@@ -2,11 +2,11 @@
   description = "cybardev/nix-dotfiles";
 
   outputs =
-    args:
+    _:
     let
-      inputs = import ./.tack;
-      inherit (inputs) nixpkgs home-manager nix-darwin;
-      lib = nixpkgs.lib;
+      mkSystems = import ./sys/mkSystems.nix {
+        inputs = import ./.tack;
+      };
 
       linuxConfig = {
         username = "sage";
@@ -20,42 +20,19 @@
         hostname = "blade";
         system = "aarch64-darwin";
       };
-
-      mkSys =
-        userConfig: sysFunc:
-        let
-          useHM = builtins.functionArgs sysFunc ? extraSpecialArgs;
-          key = if useHM then "${userConfig.username}@${userConfig.hostname}" else userConfig.hostname;
-          module = if useHM then ./hosts/${userConfig.hostname}/home.nix else ./hosts/${userConfig.hostname};
-          sysArgs = {
-            modules = [
-              module
-              { inherit userConfig; }
-            ];
-            ${if useHM then "extraSpecialArgs" else "specialArgs"} = { inherit inputs; };
-          }
-          // lib.optionalAttrs useHM {
-            pkgs = nixpkgs.legacyPackages.${userConfig.system};
-          };
-        in
-        {
-          ${key} = sysFunc sysArgs;
-        };
-
-      mkSystems = sysFunc: sysConfs: lib.mergeAttrsList (map (sysConf: mkSys sysConf sysFunc) sysConfs);
     in
     {
-      homeConfigurations = mkSystems home-manager.lib.homeManagerConfiguration [
+      homeConfigurations = mkSystems "home" [
         darwinConfig
         linuxConfig
         # t2Config
       ];
 
-      darwinConfigurations = mkSystems nix-darwin.lib.darwinSystem [
+      darwinConfigurations = mkSystems "darwin" [
         darwinConfig
       ];
 
-      nixosConfigurations = mkSystems nixpkgs.lib.nixosSystem [
+      nixosConfigurations = mkSystems "nixos" [
         linuxConfig
         t2Config
       ];
