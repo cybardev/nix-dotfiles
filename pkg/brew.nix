@@ -5,6 +5,7 @@ let
     "homebrew/homebrew-cask" = homebrew-cask;
     "mac-brow-app/homebrew-tap" = mac-brow-app;
     "omlahore/homebrew-tap" = remove-mac-ai;
+    # "driceroland/homebrew-tap" = search-browser;
   };
 in
 {
@@ -56,7 +57,8 @@ in
       # "rift"
     ];
     casks = [
-      "altserver"
+      "airi"
+      # "altserver"
       # "android-studio"
       # "bitwarden"
       # "blackhole-16ch"
@@ -85,8 +87,9 @@ in
       # "lunar-client"
       "mac-brow-app/tap/brow"
       # "obs"
-      "pcsx2"
+      # "pcsx2"
       # "prusaslicer"
+      # "search"
       # "shotcut"
       # "signal"
       "sonic-pi"

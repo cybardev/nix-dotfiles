@@ -7,21 +7,20 @@ let
   lib = nixpkgs.lib;
 
   sysFunc =
-    if sysFuncType == "nixos" then
-      nixpkgs.lib.nixosSystem
-    else if sysFuncType == "darwin" then
-      nix-darwin.lib.darwinSystem
-    else if sysFuncType == "home" then
-      home-manager.lib.homeManagerConfiguration
-    else
-      null;
+    {
+      nixos = nixpkgs.lib.nixosSystem;
+      darwin = nix-darwin.lib.darwinSystem;
+      home = home-manager.lib.homeManagerConfiguration;
+    }
+    .${sysFuncType};
 
   mkSys =
     userConfig:
     let
       useHM = sysFuncType == "home";
       key = if useHM then "${userConfig.username}@${userConfig.hostname}" else userConfig.hostname;
-      module = if useHM then ../hosts/${userConfig.hostname}/home.nix else ../hosts/${userConfig.hostname};
+      module =
+        if useHM then ../hosts/${userConfig.hostname}/home.nix else ../hosts/${userConfig.hostname};
       sysArgs = {
         modules = [
           module
@@ -38,4 +37,4 @@ let
     };
 in
 
-lib.mergeAttrsList (map (sysConf: mkSys sysConf) sysConfs)
+lib.mergeAttrsList (map mkSys sysConfs)

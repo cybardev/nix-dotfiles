@@ -138,6 +138,7 @@ in
       ++ (with pkgs.python3Packages; [
         jedi-language-server
         ptpython
+        kokoro
       ])
       ++ (with pkgs.luajitPackages; [
         luarocks

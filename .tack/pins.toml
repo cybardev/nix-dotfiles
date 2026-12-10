@@ -4,6 +4,8 @@ type = "flake"
 [shorturls]
 gh = "github:{path}"
 hb = "gh:Homebrew/{path}"
+tap = "gh:{path}/homebrew-tap"
+npk = "https://channels.nixos.org/{path}/nixexprs.tar.zst"
 
 [all_follow]
 nixpkgs = "nixpkgs"
@@ -18,7 +20,7 @@ exclude_follow = ["nixpkgs"]
 url = "gh:cybardev/nix-channel"
 
 [inputs.nixpkgs]
-url = "gh:NixOS/nixpkgs?ref=nixpkgs-unstable"
+url = "npk:nixpkgs-unstable"
 
 [inputs.nixos-hw]
 url = "gh:NixOS/nixos-hardware"
@@ -43,7 +45,10 @@ url = "hb:homebrew-core"
 url = "hb:homebrew-cask"
 
 [inputs.noflake.remove-mac-ai]
-url = "gh:omlahore/homebrew-tap"
+url = "tap:omlahore"
 
 [inputs.noflake.mac-brow-app]
-url = "gh:Mac-Brow-App/homebrew-tap"
+url = "tap:Mac-Brow-App"
+
+[inputs.noflake.search-browser]
+url = "tap:driceroland"
