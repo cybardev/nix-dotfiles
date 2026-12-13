@@ -4,7 +4,7 @@ sysFuncType: sysConfs:
 
 let
   inherit (inputs) nixpkgs home-manager nix-darwin;
-  lib = nixpkgs.lib;
+  inherit (nixpkgs) lib;
 
   sysFunc =
     {
