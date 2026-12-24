@@ -165,14 +165,19 @@ in
       shellAliases = {
         src = "exec 'nu -l'";
       };
-      configFile.text = shellBanner + "\n\n" + lib.readFile ../cfg/config.nu;
+      extraConfig = shellBanner + "\n\n" + lib.readFile ../cfg/config.nu;
       settings = {
         show_banner = false;
-        edit_mode = "vi";
-        cursor_shape = {
+        edit_mode = "helix";
+        cursor_shape = rec {
           vi_insert = "line";
           vi_normal = "block";
+          vi_visual = "underscore";
+          helix_insert = vi_insert;
+          helix_normal = vi_normal;
+          helix_select = vi_visual;
         };
+        # auto_pairs.enable = true; # TODO: activate for 0.118.0
       };
       loadSessionVariables = true;
       environmentVariables = {
