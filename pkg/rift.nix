@@ -5,7 +5,7 @@
   ...
 }:
 let
-  strange = first: last: (map toString (lib.range first last));
+  strange = first: last: map toString (lib.range first last);
   strangeAttrs = lib.genAttrs' (strange 1 9);
 
   wsRules =
@@ -23,10 +23,10 @@ let
     lib.concatLists (
       lib.mapAttrsToList (
         ws: apps:
-        (map (app: {
+        map (app: {
           app_name = app;
           workspace = ws;
-        }) apps)
+        }) apps
       ) rules
     );
 in

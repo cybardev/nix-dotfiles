@@ -88,7 +88,8 @@
       languages = {
         Nix = {
           language_servers = [
-            "nixd"
+            "nib"
+            "!nixd"
             "!nil"
           ];
         };

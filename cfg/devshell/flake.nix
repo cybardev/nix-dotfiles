@@ -18,6 +18,7 @@
         { pkgs }:
         {
           default = pkgs.mkShellNoCC {
+            # nib: ignore[unused-with]
             packages = with pkgs; [
               # TODO: add dependencies
             ];

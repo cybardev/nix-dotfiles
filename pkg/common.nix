@@ -8,6 +8,7 @@
 let
   inherit (config.userConfig) flakePath;
 
+  nib = inputs.nib.packages.${pkgs.stdenv.hostPlatform.system}.default;
   comma = pkgs.runCommand "comma" { } ''
     install -Dm755 ${../cfg/comma.sh} $out/bin/,
   '';
@@ -70,7 +71,7 @@ in
         rain-bittorrent
         # gnome-mahjongg
         # dotnet-sdk_9
-        libresprite
+        # libresprite # FIXME: , hydra-check libresprite
         pgformatter
         clojure-lsp
         superhtml
@@ -88,7 +89,7 @@ in
         pyrefly
         gofumpt
         rustup
-        gifski
+        # gifski # FIXME: , hydra-check gifski
         gnugo
         gogui
         unciv
@@ -109,7 +110,7 @@ in
         syncthing
         coreutils
         nix-init
-        visidata
+        # visidata
         prettier
         cmatrix
         gnugrep
@@ -117,7 +118,7 @@ in
         openssl
         pistol
         luajit
-        ccache
+        # ccache
         nixfmt
         p7zip
         cmake
@@ -125,12 +126,13 @@ in
         gopls
         mupdf
         tack
-        nixd
+        # nixd
         nurl
         curl
         wget
         # unar
         # timg
+        nib
         bun
         fzf
         go
@@ -138,7 +140,7 @@ in
       ++ (with pkgs.python3Packages; [
         jedi-language-server
         ptpython
-        kokoro
+        # kokoro
       ])
       ++ (with pkgs.luajitPackages; [
         luarocks

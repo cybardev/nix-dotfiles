@@ -57,13 +57,13 @@ in
                                     default = builtins.mapAttrs (
                                       name: value:
                                       if builtins.isString value then
-                                        (pkgs.writeTextDir name value)
+                                        pkgs.writeTextDir name value
                                       else
-                                        (pkgs.runCommand (builtins.baseNameOf name) { } ''
+                                        pkgs.runCommand (builtins.baseNameOf name) { } ''
                                           d="$out/$(dirname ${name})"
                                           mkdir -p "$d"
                                           ln -s "${value}" "$d/$(basename ${name})"                                
-                                        '')
+                                        ''
                                     ) envs.config.paths;
                                   };
                                   finalDir = lib.mkOption {
@@ -158,8 +158,8 @@ in
                       }
                     ) { })
                     [
-                      (pkg: pkg.overrideAttrs (wraps.config.overrideAttrs))
-                      (pkg: pkg.override (wraps.config.override))
+                      (pkg: pkg.overrideAttrs wraps.config.overrideAttrs)
+                      (pkg: pkg.override wraps.config.override)
                     ];
               };
 

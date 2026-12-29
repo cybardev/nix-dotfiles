@@ -32,6 +32,10 @@
     };
     languages = {
       language-server = {
+        nib = {
+          command = "nib";
+          args = [ "lsp" ];
+        };
         pyrefly = {
           command = "pyrefly";
           args = [ "lsp" ];
@@ -58,7 +62,7 @@
       language = [
         {
           name = "nix";
-          language-servers = [ "nixd" ];
+          language-servers = [ "nib" ];
         }
         {
           name = "python";

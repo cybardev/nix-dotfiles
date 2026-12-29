@@ -17,7 +17,7 @@ let
   shellBanner = "cutefetch -m cat";
 
   uncivDir = "${config.xdg.configHome}/Unciv";
-  mkBinScript = (name: command: lib.getExe (pkgs.writeShellScriptBin name command));
+  mkBinScript = name: command: lib.getExe (pkgs.writeShellScriptBin name command);
   extraBinScripts = builtins.mapAttrs mkBinScript {
     wuji = "sudo -H nix-collect-garbage -d && nix-collect-garbage -d";
     yup = "nix flake update --flake ${flakePath} && re-nix";

@@ -63,8 +63,12 @@ let
   };
 
   lazygit = {
-    enable = config.programs.git.enable;
+    inherit (config.programs.git) enable;
     settings = {
+      update = {
+        method = "never";
+        days = 0;
+      };
       promptToReturnFromSubprocess = false;
       git = {
         overrideGpg = true;
@@ -172,7 +176,7 @@ let
   };
 
   jjui = {
-    enable = config.programs.jujutsu.enable;
+    inherit (config.programs.jujutsu) enable;
     configDir = "${config.xdg.configHome}/jjui";
     settings.ui.theme = "base16-kanagawa-dragon";
   };
@@ -190,7 +194,7 @@ let
   };
 
   mergiraf = {
-    enable = config.programs.git.enable;
+    inherit (config.programs.git) enable;
     enableGitIntegration = true;
   };
 in

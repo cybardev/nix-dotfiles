@@ -79,12 +79,12 @@
         let
           wsMap =
             ws-start: ws-end: monitor:
-            (lib.listToAttrs (
+            lib.listToAttrs (
               lib.map (ws: {
                 name = lib.toString ws;
                 value = monitor;
               }) (lib.range ws-start ws-end)
-            ));
+            );
         in
         {
           "term" = "secondary";
@@ -102,12 +102,12 @@
           let
             ws =
               keybind: action:
-              (lib.listToAttrs (
+              lib.listToAttrs (
                 lib.map (n: {
                   name = "${keybind}-${toString n}";
                   value = "${action} ${toString n}";
                 }) (lib.range 0 9)
-              ));
+              );
           in
           {
             # All possible keys:

@@ -31,6 +31,9 @@ url = "gh:nix-darwin/nix-darwin?ref=master"
 [inputs.home-manager]
 url = "gh:nix-community/home-manager?ref=master"
 
+[inputs.nib]
+url = "gh:manic-systems/nib"
+
 [inputs.nix-homebrew]
 url = "gh:zhaofengli/nix-homebrew?ref=main"
 follows = { brew-src = "brew-src" }

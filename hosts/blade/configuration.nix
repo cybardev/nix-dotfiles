@@ -20,7 +20,7 @@ in
   userConfig.isDarwin = true;
 
   nixpkgs.hostPlatform = {
-    system = config.userConfig.system;
+    inherit (config.userConfig) system;
   };
   networking.computerName = hostName;
   networking.hostName = hostName;
